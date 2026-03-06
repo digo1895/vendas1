@@ -24,10 +24,10 @@ export default function PerformancePage() {
 
   if (!summary || summary.total_trades === 0) {
     return (
-      <div className="space-y-6">
-        <h1 className="text-3xl font-bold">Performance</h1>
+      <div className="space-y-4 lg:space-y-6">
+        <h1 className="text-2xl lg:text-3xl font-bold">Performance</h1>
         <Card>
-          <CardContent className="p-8 text-center text-muted-foreground">
+          <CardContent className="p-6 lg:p-8 text-center text-muted-foreground">
             Nenhum trade finalizado ainda. Inicie o bot para gerar dados de performance.
           </CardContent>
         </Card>
@@ -53,41 +53,41 @@ export default function PerformancePage() {
   ];
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Performance</h1>
+    <div className="space-y-4 lg:space-y-6">
+      <h1 className="text-2xl lg:text-3xl font-bold">Performance</h1>
 
       {/* Metrics Grid */}
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-3 grid-cols-2 md:grid-cols-3">
         {metrics.map((m) => (
           <Card key={m.label}>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">{m.label}</CardTitle>
+            <CardHeader className="pb-1 p-3 lg:p-6 lg:pb-2">
+              <CardTitle className="text-xs lg:text-sm font-medium text-muted-foreground">{m.label}</CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{m.value}</div>
+            <CardContent className="p-3 pt-0 lg:p-6 lg:pt-0">
+              <div className="text-base lg:text-2xl font-bold">{m.value}</div>
             </CardContent>
           </Card>
         ))}
       </div>
 
       {/* Chart placeholders */}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-3 lg:gap-4 lg:grid-cols-2">
         <Card>
-          <CardHeader>
-            <CardTitle>Equity Curve</CardTitle>
+          <CardHeader className="p-3 lg:p-6">
+            <CardTitle className="text-base lg:text-lg">Equity Curve</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="h-48 flex items-center justify-center text-muted-foreground">
+          <CardContent className="p-3 pt-0 lg:p-6 lg:pt-0">
+            <div className="h-40 lg:h-48 flex items-center justify-center text-muted-foreground text-sm">
               Grafico de equity curve
             </div>
           </CardContent>
         </Card>
         <Card>
-          <CardHeader>
-            <CardTitle>PnL Diario</CardTitle>
+          <CardHeader className="p-3 lg:p-6">
+            <CardTitle className="text-base lg:text-lg">PnL Diario</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="h-48 flex items-center justify-center text-muted-foreground">
+          <CardContent className="p-3 pt-0 lg:p-6 lg:pt-0">
+            <div className="h-40 lg:h-48 flex items-center justify-center text-muted-foreground text-sm">
               Grafico de barras PnL diario
             </div>
           </CardContent>

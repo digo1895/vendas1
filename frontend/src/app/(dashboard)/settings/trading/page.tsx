@@ -47,25 +47,25 @@ export default function TradingSettingsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Pares de Trading</h1>
+    <div className="space-y-4 lg:space-y-6">
+      <h1 className="text-2xl lg:text-3xl font-bold">Pares de Trading</h1>
 
       <Card>
-        <CardHeader>
+        <CardHeader className="p-3 lg:p-6">
           <CardTitle>Selecione os Pares</CardTitle>
           <CardDescription>
-            Escolha quais pares o bot deve monitorar. Recomendamos BTCUSDT e ETHUSDT para iniciantes.
+            Escolha quais pares o bot deve monitorar.
           </CardDescription>
         </CardHeader>
-        <CardContent>
-          <div className="flex flex-wrap gap-2 mb-6">
+        <CardContent className="p-3 pt-0 lg:p-6 lg:pt-0">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 mb-6">
             {TRADING_PAIRS.map((pair) => {
               const isSelected = settings.trading_pairs.includes(pair);
               return (
                 <button
                   key={pair}
                   onClick={() => togglePair(pair)}
-                  className={`px-4 py-2 rounded-md text-sm font-medium border transition-colors ${
+                  className={`px-3 py-2.5 rounded-md text-sm font-medium border transition-colors ${
                     isSelected
                       ? "bg-primary text-primary-foreground border-primary"
                       : "bg-secondary text-secondary-foreground border-border hover:bg-accent"
@@ -77,11 +77,11 @@ export default function TradingSettingsPage() {
             })}
           </div>
 
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <span className="text-sm text-muted-foreground">
               {settings.trading_pairs.length} par(es) selecionado(s)
             </span>
-            <Button onClick={handleSave} disabled={saving || settings.trading_pairs.length === 0}>
+            <Button onClick={handleSave} disabled={saving || settings.trading_pairs.length === 0} className="w-full sm:w-auto">
               {saving ? "Salvando..." : "Salvar Pares"}
             </Button>
           </div>

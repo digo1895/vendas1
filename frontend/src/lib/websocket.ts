@@ -1,4 +1,8 @@
-const WS_URL = process.env.NEXT_PUBLIC_WS_URL || "ws://localhost:8000";
+const WS_URL = process.env.NEXT_PUBLIC_WS_URL || (
+  typeof window !== "undefined" && window.location.protocol === "https:"
+    ? `wss://${window.location.host}`
+    : "ws://localhost:8000"
+);
 
 type EventHandler = (data: unknown) => void;
 
@@ -7,14 +11,17 @@ class WebSocketClient {
   private handlers: Map<string, Set<EventHandler>> = new Map();
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private pingTimer: ReturnType<typeof setInterval> | null = null;
+  private reconnectAttempts = 0;
+  private maxReconnectAttempts = 10;
 
   connect(token: string) {
     if (this.ws?.readyState === WebSocket.OPEN) return;
 
-    this.ws = new WebSocket(`${WS_URL}/api/v1/ws?token=${token}`);
+    const wsUrl = WS_URL.replace(/^http/, "ws");
+    this.ws = new WebSocket(`${wsUrl}/api/v1/ws?token=${token}`);
 
     this.ws.onopen = () => {
-      // Send ping every 30s
+      this.reconnectAttempts = 0;
       this.pingTimer = setInterval(() => {
         this.ws?.send("ping");
       }, 30000);
@@ -35,8 +42,11 @@ class WebSocketClient {
 
     this.ws.onclose = () => {
       this.cleanup();
-      // Reconnect after 3 seconds
-      this.reconnectTimer = setTimeout(() => this.connect(token), 3000);
+      if (this.reconnectAttempts < this.maxReconnectAttempts) {
+        const delay = Math.min(1000 * Math.pow(2, this.reconnectAttempts), 30000);
+        this.reconnectAttempts++;
+        this.reconnectTimer = setTimeout(() => this.connect(token), delay);
+      }
     };
 
     this.ws.onerror = () => {
@@ -45,6 +55,7 @@ class WebSocketClient {
   }
 
   disconnect() {
+    this.reconnectAttempts = this.maxReconnectAttempts;
     this.cleanup();
     this.ws?.close();
     this.ws = null;

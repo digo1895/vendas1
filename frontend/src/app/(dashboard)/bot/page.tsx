@@ -47,15 +47,15 @@ export default function BotPage() {
   const isRunning = status.status === "running";
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Controle do Bot</h1>
+    <div className="space-y-4 lg:space-y-6">
+      <h1 className="text-2xl lg:text-3xl font-bold">Controle do Bot</h1>
 
       {/* Main control */}
       <Card>
-        <CardContent className="flex flex-col items-center justify-center py-12 space-y-6">
+        <CardContent className="flex flex-col items-center justify-center py-8 lg:py-12 space-y-4 lg:space-y-6">
           <Badge
             variant={isRunning ? "profit" : status.status === "error" ? "loss" : "secondary"}
-            className="text-xl px-6 py-2"
+            className="text-lg lg:text-xl px-4 lg:px-6 py-1.5 lg:py-2"
           >
             {isRunning ? "Bot Rodando" : status.status === "error" ? "Erro" : "Bot Parado"}
           </Badge>
@@ -80,29 +80,29 @@ export default function BotPage() {
       </Card>
 
       {/* Session stats */}
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-3 grid-cols-3">
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Status</CardTitle>
+          <CardHeader className="pb-2 p-3 lg:p-6 lg:pb-2">
+            <CardTitle className="text-xs lg:text-sm font-medium text-muted-foreground">Status</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-xl font-bold capitalize">{status.status}</div>
+          <CardContent className="p-3 pt-0 lg:p-6 lg:pt-0">
+            <div className="text-base lg:text-xl font-bold capitalize">{status.status}</div>
           </CardContent>
         </Card>
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Trades (sessao)</CardTitle>
+          <CardHeader className="pb-2 p-3 lg:p-6 lg:pb-2">
+            <CardTitle className="text-xs lg:text-sm font-medium text-muted-foreground">Trades</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-xl font-bold">{status.trades_count}</div>
+          <CardContent className="p-3 pt-0 lg:p-6 lg:pt-0">
+            <div className="text-base lg:text-xl font-bold">{status.trades_count}</div>
           </CardContent>
         </Card>
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">PnL (sessao)</CardTitle>
+          <CardHeader className="pb-2 p-3 lg:p-6 lg:pb-2">
+            <CardTitle className="text-xs lg:text-sm font-medium text-muted-foreground">PnL</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className={`text-xl font-bold ${status.total_pnl >= 0 ? "text-green-400" : "text-red-400"}`}>
+          <CardContent className="p-3 pt-0 lg:p-6 lg:pt-0">
+            <div className={`text-base lg:text-xl font-bold ${status.total_pnl >= 0 ? "text-green-400" : "text-red-400"}`}>
               {formatPnl(status.total_pnl)}
             </div>
           </CardContent>
@@ -111,10 +111,10 @@ export default function BotPage() {
 
       {status.error_message && (
         <Card className="border-destructive">
-          <CardHeader>
+          <CardHeader className="p-3 lg:p-6">
             <CardTitle className="text-destructive">Erro</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-3 pt-0 lg:p-6 lg:pt-0">
             <p className="text-sm">{status.error_message}</p>
           </CardContent>
         </Card>

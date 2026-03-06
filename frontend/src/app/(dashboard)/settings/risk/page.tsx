@@ -56,30 +56,30 @@ export default function RiskSettingsPage() {
     { key: "max_leverage", label: "Alavancagem Maxima", min: 1, max: 20, step: 1, suffix: "x", tooltip: "Quanto maior a alavancagem, maior o risco e o retorno potencial" },
     { key: "stop_loss_pct", label: "Stop Loss (%)", min: 0.5, max: 5, step: 0.1, suffix: "%", tooltip: "Percentual maximo de perda antes de fechar a posicao" },
     { key: "take_profit_pct", label: "Take Profit (%)", min: 0.5, max: 10, step: 0.1, suffix: "%", tooltip: "Percentual de lucro alvo para fechar a posicao" },
-    { key: "max_drawdown_pct", label: "Drawdown Maximo Diario (%)", min: 5, max: 25, step: 1, suffix: "%", tooltip: "Bot para automaticamente se a perda diaria ultrapassar este valor" },
-    { key: "max_open_positions", label: "Posicoes Abertas Maximas", min: 1, max: 10, step: 1, suffix: "", tooltip: "Numero maximo de posicoes simultaneas" },
-    { key: "position_size_pct", label: "Tamanho da Posicao (%)", min: 1, max: 20, step: 0.5, suffix: "%", tooltip: "Percentual do saldo usado em cada trade" },
-    { key: "cooldown_seconds", label: "Cooldown entre Trades (s)", min: 5, max: 300, step: 5, suffix: "s", tooltip: "Tempo minimo entre trades consecutivos" },
+    { key: "max_drawdown_pct", label: "Drawdown Max Diario (%)", min: 5, max: 25, step: 1, suffix: "%", tooltip: "Bot para automaticamente se a perda diaria ultrapassar este valor" },
+    { key: "max_open_positions", label: "Posicoes Maximas", min: 1, max: 10, step: 1, suffix: "", tooltip: "Numero maximo de posicoes simultaneas" },
+    { key: "position_size_pct", label: "Tamanho Posicao (%)", min: 1, max: 20, step: 0.5, suffix: "%", tooltip: "Percentual do saldo usado em cada trade" },
+    { key: "cooldown_seconds", label: "Cooldown (s)", min: 5, max: 300, step: 5, suffix: "s", tooltip: "Tempo minimo entre trades consecutivos" },
   ] as const;
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Configuracoes de Risco</h1>
+    <div className="space-y-4 lg:space-y-6">
+      <h1 className="text-2xl lg:text-3xl font-bold">Configuracoes de Risco</h1>
 
       <Card>
-        <CardHeader>
+        <CardHeader className="p-3 lg:p-6">
           <CardTitle>Parametros de Risco</CardTitle>
           <CardDescription>
-            Configure os parametros de risco do bot. Valores conservadores sao recomendados para iniciantes.
+            Configure os parametros de risco do bot.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6">
+        <CardContent className="p-3 pt-0 lg:p-6 lg:pt-0 space-y-5 lg:space-y-6">
           {fields.map((field) => (
-            <div key={field.key} className="space-y-2">
+            <div key={field.key} className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <label className="text-sm font-medium">{field.label}</label>
                 <span className="text-sm font-mono text-primary">
-                  {(settings as Record<string, number>)[field.key]}{field.suffix}
+                  {(settings as unknown as Record<string, number>)[field.key]}{field.suffix}
                 </span>
               </div>
               <input
@@ -87,7 +87,7 @@ export default function RiskSettingsPage() {
                 min={field.min}
                 max={field.max}
                 step={field.step}
-                value={(settings as Record<string, number>)[field.key]}
+                value={(settings as unknown as Record<string, number>)[field.key]}
                 onChange={(e) =>
                   setSettings({ ...settings, [field.key]: parseFloat(e.target.value) })
                 }
@@ -97,11 +97,11 @@ export default function RiskSettingsPage() {
             </div>
           ))}
 
-          <div className="flex gap-4 pt-4">
-            <Button onClick={handleSave} disabled={saving}>
+          <div className="flex flex-col sm:flex-row gap-3 pt-2">
+            <Button onClick={handleSave} disabled={saving} className="w-full sm:w-auto">
               {saving ? "Salvando..." : "Salvar Configuracoes"}
             </Button>
-            <Button variant="outline" onClick={handleReset}>
+            <Button variant="outline" onClick={handleReset} className="w-full sm:w-auto">
               Restaurar Padrao
             </Button>
           </div>
